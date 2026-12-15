@@ -554,6 +554,55 @@
     margin-top: 12px;
   }
 
+  /* ADDITIONAL PLACEMENTS */
+  .placements-container { margin-bottom: 6px; }
+  .placement-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 44px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .placement-row select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(139, 90, 43, 0.25);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    background: #FFFFFF;
+    color: var(--espresso);
+    outline: none;
+  }
+  .placement-row select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.1);
+  }
+  .placement-remove {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: var(--red);
+    color: #FFFFFF;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .add-placement-btn {
+    padding: 10px 14px;
+    background: #E5E0D5;
+    color: var(--espresso);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .add-placement-btn:hover { background: #DCD5C7; }
+
   /* ITEM CARDS FOR TABS & CATEGORIES */
   .item-card {
     display: flex;
@@ -627,6 +676,8 @@
     .menu-item-row { flex-direction: column; align-items: stretch; }
     .row-controls { justify-content: flex-end; }
     .item-card { flex-direction: column; align-items: flex-start; }
+    .placement-row { grid-template-columns: 1fr 1fr; }
+    .placement-remove { grid-column: 1 / -1; width: 100%; height: 40px; }
     .toast { left: 16px; right: 16px; bottom: 16px; text-align: center; }
   }
 </style>
@@ -824,6 +875,15 @@
         <button type="button" onclick="updateItemCategory()" class="btn-primary blue">Move Item to Section / Category</button>
       </div>
 
+      <div class="form-card">
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label>Additional Placements</label>
+          <p style="font-size: 11px; color: var(--muted); line-height: 1.5;">Cross-list this item in other sections or categories.</p>
+        </div>
+        <div id="edit-placements" class="placements-container"></div>
+        <button type="button" class="add-placement-btn" onclick="addPlacementRow('edit-placements')">+ Add Placement</button>
+      </div>
+
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button type="button" onclick="deleteItem()" class="btn-primary red" style="flex:1;">🗑️ Delete Item</button>
         <button type="button" onclick="cancelEdit()" class="btn-primary neutral" style="flex:1;">Cancel</button>
@@ -903,6 +963,13 @@
         <label><input type="checkbox" id="f-veg"> 🥕 Vegetarian</label>
         <label><input type="checkbox" id="f-vegan"> 🌱 Vegan</label>
         <label><input type="checkbox" id="f-gf"> 🌾 Gluten-Free</label>
+      </div>
+
+      <div class="form-group" style="margin-top: 4px;">
+        <label>Additional Placements</label>
+        <p style="font-size: 11px; color: var(--muted); line-height: 1.5; margin-bottom: 8px;">Cross-list this item in other sections or categories (e.g. pastries into Desserts).</p>
+        <div id="add-placements" class="placements-container"></div>
+        <button type="button" class="add-placement-btn" onclick="addPlacementRow('add-placements')">+ Add Placement</button>
       </div>
 
       <button type="submit" id="add-submit-btn" class="btn-primary">Add to Menu</button>
@@ -1029,6 +1096,91 @@
     fTab.innerHTML = sortedTabs.map(t => `<option value="${escapeHtml(t.key)}">${escapeHtml(t.label)}</option>`).join('');
     if (prevVal && sortedTabs.some(t => t.key === prevVal)) fTab.value = prevVal;
     fTab.dispatchEvent(new Event('change'));
+  }
+
+  // --- ADDITIONAL PLACEMENTS (cross-listing) ---
+  function getSortedTabs() {
+    return [...allTabs].sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
+  }
+
+  function populatePlacementTabSelect(selectEl, selectedTab) {
+    const sortedTabs = getSortedTabs();
+    selectEl.innerHTML = sortedTabs.map(t => `<option value="${escapeHtml(t.key)}">${escapeHtml(t.label)}</option>`).join('');
+    if (selectedTab && sortedTabs.some(t => t.key === selectedTab)) {
+      selectEl.value = selectedTab;
+    } else if (sortedTabs.length > 0) {
+      selectEl.value = sortedTabs[0].key;
+    }
+  }
+
+  function populatePlacementCatSelect(catSelect, tabKey, selectedCat) {
+    const cats = allCategories[tabKey] || [];
+    catSelect.innerHTML = '<option value="">-- Category --</option>' +
+      cats.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
+    if (selectedCat && cats.some(c => c.name === selectedCat)) {
+      catSelect.value = selectedCat;
+    } else {
+      catSelect.value = '';
+    }
+  }
+
+  function addPlacementRow(containerId, tabKey, category) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const row = document.createElement('div');
+    row.className = 'placement-row';
+
+    const tabSelect = document.createElement('select');
+    tabSelect.className = 'p-tab';
+    tabSelect.setAttribute('aria-label', 'Placement section');
+
+    const catSelect = document.createElement('select');
+    catSelect.className = 'p-cat';
+    catSelect.setAttribute('aria-label', 'Placement category');
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'placement-remove';
+    removeBtn.title = 'Remove placement';
+    removeBtn.textContent = '✕';
+    removeBtn.addEventListener('click', () => row.remove());
+
+    tabSelect.addEventListener('change', () => populatePlacementCatSelect(catSelect, tabSelect.value, ''));
+
+    row.appendChild(tabSelect);
+    row.appendChild(catSelect);
+    row.appendChild(removeBtn);
+    container.appendChild(row);
+
+    populatePlacementTabSelect(tabSelect, tabKey);
+    populatePlacementCatSelect(catSelect, tabSelect.value, category);
+  }
+
+  function renderAdditionalPlacements(containerId, placements) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    const list = Array.isArray(placements) ? placements : [];
+    if (list.length === 0) {
+      addPlacementRow(containerId);
+    } else {
+      list.forEach(p => addPlacementRow(containerId, p && p.tab, p && p.category));
+    }
+  }
+
+  function collectAdditionalPlacements(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return [];
+    const result = [];
+    container.querySelectorAll('.placement-row').forEach(row => {
+      const tabSelect = row.querySelector('.p-tab');
+      const catSelect = row.querySelector('.p-cat');
+      const tab = tabSelect ? tabSelect.value : '';
+      const category = catSelect ? catSelect.value : '';
+      if (tab && category) result.push({ tab, category });
+    });
+    return result;
   }
 
   // --- LOAD ALL 4 QR CODES ---
@@ -1304,6 +1456,7 @@
     tabSelect.innerHTML = sortedTabs.map(t => `<option value="${escapeHtml(t.key)}">${escapeHtml(t.label)}</option>`).join('');
     tabSelect.value = item.tab || 'food';
     populateEditCategories(tabSelect.value, item.category);
+    renderAdditionalPlacements('edit-placements', item.additionalPlacements);
 
     const preview = document.getElementById('edit-image-preview');
     if (item.image) {
@@ -1366,7 +1519,8 @@
         desc_fr: document.getElementById('edit-desc-fr').value.trim(),
         isVegetarian: document.getElementById('edit-veg').checked,
         isVegan: document.getElementById('edit-vegan').checked,
-        isGlutenFree: document.getElementById('edit-gf').checked
+        isGlutenFree: document.getElementById('edit-gf').checked,
+        additionalPlacements: collectAdditionalPlacements('edit-placements')
       })
     });
 
@@ -1547,7 +1701,8 @@
         available: true,
         isVegetarian: document.getElementById('f-veg').checked,
         isVegan: document.getElementById('f-vegan').checked,
-        isGlutenFree: document.getElementById('f-gf').checked
+        isGlutenFree: document.getElementById('f-gf').checked,
+        additionalPlacements: collectAdditionalPlacements('add-placements')
       };
 
       const res = await fetch('/api/menu/add', {
@@ -1560,6 +1715,7 @@
         showToast('✅ Item added to menu!');
         document.getElementById('addForm').reset();
         document.getElementById('f-image-preview').style.display = 'none';
+        renderAdditionalPlacements('add-placements', []);
         currentManageTab = targetTab;
         await loadTabsAndCategories();
         loadMenu(currentManageTab);
@@ -1946,6 +2102,7 @@
   // ============================================
   async function initializePage() {
     await loadTabsAndCategories();
+    renderAdditionalPlacements('add-placements', []);
     loadQr();
     loadMenu(currentManageTab);
   }
