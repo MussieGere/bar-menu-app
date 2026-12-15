@@ -2,613 +2,1922 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Ai Paladini | Digital Menu</title>
-  
-  <meta property="og:title" content="Ai Paladini - Taormina, Sicily">
-  <meta property="og:description" content="Explore our digital menu: artisanal pizzas, sandwiches, signature cocktails, and a curated Sicilian wine list.">
-  <meta property="og:image" content="https://bar-menu-app.onrender.com/images/pdf-background.jpg">
-  <meta property="og:url" content="https://bar-menu-app.onrender.com">
-  <meta property="og:type" content="website">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ai Paladini - Taormina, Sicily">
-  <meta name="twitter:description" content="Explore our digital menu: artisanal pizzas, sandwiches, signature cocktails, and a curated Sicilian wine list.">
-  <meta name="twitter:image" content="https://bar-menu-app.onrender.com/images/pdf-background.jpg">
-  
-  <meta name="description" content="Digital menu for Ai Paladini Cafe in Taormina, Sicily.">
+<title>Ai Paladini | Digital Menu — Taormina, Sicily</title>
+
+<meta property="og:title" content="Ai Paladini - Taormina, Sicily">
+<meta property="og:description" content="Explore our digital menu: artisanal pizzas, sandwiches, signature cocktails, and a curated Sicilian wine list.">
+<meta property="og:image" content="/images/pdf-background.jpg">
+<meta property="og:type" content="website">
+<meta name="description" content="Digital menu for Ai Paladini Lounge Bar & Restaurant in Taormina, Sicily.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@400;500;600&display=swap');
-
   :root {
-    --gold: #8B5A2B; --dark: #F4F1EA; --text: #1A1714; --text-dim: #4A4641; --muted: #66605B;
+    --gold: #8B5A2B;
+    --gold-light: #B88A4D;
+    --gold-champagne: #E3C27C;
+    --cream: #F5F1E8;
+    --cream-card: #FCF9F3;
+    --espresso: #1A1714;
+    --text-dim: #4A443E;
+    --muted: #766E66;
+    --border-gold: rgba(139, 90, 43, 0.18);
+    --burgundy: #4A0E17;
+    --burgundy-deep: #2B060C;
+    --emerald: #3D8B66;
+    --shadow-soft: 0 10px 30px rgba(26, 23, 20, 0.06);
+    --session-bar-h: 58px;
+    --nav-tabs-h: 54px;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--dark); color: var(--text); font-family: 'Montserrat', sans-serif; min-height: 100vh; overflow-x: hidden; user-select: none; }
-  
-  .gate { display: none; position: fixed; inset: 0; background: var(--dark); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; }
-  .gate.active { display: flex; }
-  .gate-icon { font-size: 48px; margin-bottom: 24px; color: var(--gold); }
-  .gate h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; margin-bottom: 16px; }
 
-  .session-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 500; background: rgba(244, 241, 234, 0.95); border-bottom: 1px solid rgba(139,90,43,0.15); padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .session-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); font-weight:600;}
-  .timer-track { flex: 1; height: 3px; background: rgba(0,0,0,0.05); border-radius: 2px; overflow: hidden; }
-  .timer-fill { height: 100%; width: 100%; background: #4CAF82; transition: width 1s linear; }
-  .timer-text { font-size: 11px; font-weight:600; color: var(--text-dim); }
-
-  .hero { padding-top: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 30px; }
-  
-  .nav-tabs { position: sticky; top: 40px; z-index: 400; background: rgba(244, 241, 234, 0.97); border-bottom: 1px solid rgba(139,90,43,0.2); display: flex; overflow-x: auto; padding: 0 8px; scrollbar-width: none; }
-  .nav-tabs::-webkit-scrollbar { display: none; }
-  .tab-btn { background: transparent; border: none; color: var(--muted); padding: 16px 20px; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight:600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; }
-  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
-
-  .menu-section { 
-    display: none; 
-    padding: 20px 24px 60vh;
-    max-width: 740px; 
-    margin: 0 auto; 
-    min-height: 100vh;
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
   }
-  
-  .menu-section.active { 
-    display: block; 
-    animation: sectionFade 0.4s ease; 
-  }
-  @keyframes sectionFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-  .category-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; margin-top: 40px; border-bottom: 1px solid rgba(139,90,43,0.2); padding-bottom:10px; }
-  .menu-item { border-bottom: 1px solid rgba(0,0,0,0.05); padding: 20px 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; }
-  .item-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--text); }
-  .item-price { font-size: 16px; font-weight: 600; color: var(--gold); font-family: 'Montserrat', sans-serif; }
-  .item-desc { font-size: 13px; color: var(--text-dim); line-height: 1.6; grid-column: 1 / -1; }
-  .item-image { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
-
-/* --- WINE MENU SPECIAL STYLING --- */
-  
-body.wine-theme .wine-section {
-  background-image: url('/images/pdf-background.jpg'); 
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-color: #4A0E17 !important;
-  margin-top: 20px;
-  border-radius: 20px 20px 0 0;
-  box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
-}
-  
-  .wine-section { min-height: 100vh; }
-  .wine-section .menu-section { padding: 10px 24px 80px; }
-  
-  .wine-section .wine-main-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
-    font-weight: 600;
-    color: #E3C27C;
-    text-align: center;
-    margin: 50px 0 20px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    border-bottom: 1px solid rgba(227, 194, 124, 0.3);
-    padding-bottom: 10px;
+  html {
+    scroll-behavior: smooth;
   }
-  
-  .wine-section .wine-sub-title {
+
+  body {
+    background: var(--cream);
+    background-image: radial-gradient(circle at 50% 0%, rgba(184, 138, 77, 0.09), transparent 55%);
+    color: var(--espresso);
     font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: #F4F1EA;
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    padding-bottom: env(safe-area-inset-bottom, 28px);
+  }
+
+  img {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  /* ANTI-PRINT */
+  @media print {
+    body { display: none !important; }
+  }
+
+  /* BLUR & PRIVACY SHIELD ON FOCUS LOSS */
+  body.privacy-blurred #app-shell {
+    filter: blur(22px);
+    transform: scale(0.99);
+    transition: filter 0.18s ease, transform 0.18s ease;
+    pointer-events: none;
+  }
+
+  .privacy-shield {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(26, 23, 20, 0.74);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    margin: 30px 0 20px;
+    padding: 32px;
+    color: var(--cream);
+  }
+
+  body.privacy-blurred .privacy-shield { display: flex; }
+
+  .privacy-shield .shield-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-style: italic;
+    color: var(--gold-champagne);
+    margin-bottom: 10px;
+  }
+
+  .privacy-shield p {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245, 241, 232, 0.8);
+  }
+
+  /* ACCESS / EXPIRY GATES */
+  .gate {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    background-image: radial-gradient(circle at 50% 35%, rgba(184, 138, 77, 0.14), transparent 60%);
+    z-index: 9999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 28px;
+  }
+  .gate.active { display: flex; }
+  .gate-card {
+    max-width: 420px;
+    width: 100%;
+    background: var(--cream-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    padding: 42px 28px;
+    box-shadow: var(--shadow-soft);
+  }
+  .gate-icon { font-size: 40px; margin-bottom: 18px; color: var(--gold); line-height: 1; }
+  .gate h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; margin-bottom: 12px; }
+  .gate p { font-size: 13px; line-height: 1.7; color: var(--text-dim); }
+  .gate-brand { margin-top: 24px; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+  /* TOP UTILITY BAR (HIGH-CONTRAST LANGUAGE SWITCHER + 30-MIN SESSION TIMER) */
+  .session-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    background: rgba(252, 249, 243, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-gold);
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: var(--session-bar-h);
+    box-shadow: 0 2px 12px rgba(26, 23, 20, 0.04);
+  }
+
+  .session-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .session-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3D8B66;
+    box-shadow: 0 0 0 3px rgba(61, 139, 102, 0.18);
+  }
+
+  .session-label {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .timer-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(26, 23, 20, 0.09);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #3D8B66, var(--gold-light));
+    transition: width 1s linear;
+  }
+
+  .timer-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--espresso);
+    font-variant-numeric: tabular-nums;
+    min-width: 42px;
+  }
+
+  .lang-select {
+    min-height: 40px;
+    padding: 0 14px;
+    background: var(--espresso);
+    border: 1px solid var(--gold-light);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 10px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(26, 23, 20, 0.14);
+    flex-shrink: 0;
+  }
+
+  .lang-select:focus {
+    box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.25);
+  }
+
+  /* HERO HEADER */
+  .hero {
+    padding: 78px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-logo {
+    height: 160px;
+    max-width: 88vw;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    margin-bottom: 8px;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .hero-divider span.line {
+    width: 36px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-divider span.diamond { color: var(--gold); font-size: 10px; }
+
+  .hero-subtitle {
+    font-size: 10px;
     letter-spacing: 5px;
     text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1.6;
   }
 
-  .wine-section .menu-item { 
-    border-bottom: 1px dashed rgba(244, 241, 234, 0.15);
-    padding: 16px 0;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px 16px;
-    align-items: flex-start;
+  .hero-menu-tag {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border-gold);
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--espresso);
+    font-weight: 700;
   }
-  
-  .wine-section .item-name { 
-    color: #FFFFFF; 
-    font-size: 20px; 
+
+  /* STICKY GLASSMORPHIC MAIN TAB BAR */
+  .nav-tabs {
+    position: sticky;
+    top: var(--session-bar-h);
+    z-index: 420;
+    background: rgba(245, 241, 232, 0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(139, 90, 43, 0.08);
+    border-bottom: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 9px 16px;
+    min-height: var(--nav-tabs-h);
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 9px 16px;
+    border-radius: 99px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.22s ease;
+    flex-shrink: 0;
+  }
+
+  .tab-btn:hover { color: var(--espresso); background: rgba(139, 90, 43, 0.06); }
+  .tab-btn.active {
+    color: var(--cream);
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 4px 14px rgba(139, 90, 43, 0.24);
+  }
+
+  /* STICKY SUB-CATEGORY QUICK-JUMP PILL BAR */
+  .subcat-bar {
+    position: sticky;
+    top: calc(var(--session-bar-h) + var(--nav-tabs-h));
+    z-index: 410;
+    background: rgba(252, 249, 243, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(139, 90, 43, 0.14);
+    display: none;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 9px 16px;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+  .subcat-bar.visible { display: flex; }
+  .subcat-bar.no-main-tabs { top: var(--session-bar-h); }
+  .subcat-bar::-webkit-scrollbar { display: none; }
+
+  .subcat-pill {
+    flex-shrink: 0;
+    border: 1px solid var(--border-gold);
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--text-dim);
+    padding: 6px 13px;
+    border-radius: 99px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
     font-weight: 600;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .subcat-pill.active {
+    background: var(--espresso);
+    color: var(--cream);
+    border-color: var(--espresso);
+    box-shadow: 0 3px 10px rgba(26, 23, 20, 0.16);
+  }
+
+  body.wine-theme .subcat-bar {
+    background: rgba(43, 6, 12, 0.92);
+    border-bottom: 1px solid rgba(227, 194, 124, 0.28);
+  }
+  body.wine-theme .subcat-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(227, 194, 124, 0.35);
+    color: rgba(245, 241, 232, 0.88);
+  }
+  body.wine-theme .subcat-pill.active {
+    background: var(--gold-champagne);
+    border-color: var(--gold-champagne);
+    color: var(--burgundy-deep);
+  }
+
+  /* SEARCH & DIETARY FILTERS */
+  .controls-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 20px 4px;
+  }
+
+  .search-box { position: relative; margin-bottom: 12px; }
+
+  .search-input {
+    width: 100%;
+    padding: 13px 40px 13px 42px;
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--espresso);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.12);
+    background: #FFFFFF;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.55;
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(26, 23, 20, 0.08);
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    color: var(--text-dim);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.visible { display: flex; }
+
+  .dietary-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .dietary-pills::-webkit-scrollbar { display: none; }
+
+  .diet-pill {
+    border: 1px solid var(--border-gold);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--text-dim);
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .diet-pill.active {
+    background: var(--espresso);
+    color: var(--cream);
+    border-color: var(--espresso);
+    box-shadow: 0 4px 10px rgba(26, 23, 20, 0.16);
+  }
+
+  /* SKELETON LOADING */
+  .skeleton-container { max-width: 780px; margin: 0 auto; padding: 20px 20px 60px; }
+  .skeleton-heading {
+    height: 24px; width: 190px; border-radius: 8px; margin: 24px 0 16px;
+    background: linear-gradient(90deg, rgba(139,90,43,0.08) 25%, rgba(139,90,43,0.16) 50%, rgba(139,90,43,0.08) 75%);
+    background-size: 200% 100%; animation: shimmer 1.4s infinite linear;
+  }
+  .skeleton-card {
+    height: 88px; border-radius: 14px; margin-bottom: 12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.5) 25%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.5) 75%);
+    background-size: 200% 100%; border: 1px solid rgba(139,90,43,0.08); animation: shimmer 1.4s infinite linear;
+  }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* MENU SECTIONS & COLLAPSIBLE CATEGORY BLOCKS */
+  .menu-section {
+    display: none;
+    padding: 6px 20px 110px;
+    max-width: 780px;
+    margin: 0 auto;
+    min-height: 70vh;
+  }
+  .menu-section.active { display: block; animation: sectionFade 0.3s ease; }
+  @keyframes sectionFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .category-block {
+    margin-top: 26px;
+    scroll-margin-top: 168px;
+  }
+
+  .category-title {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    padding: 6px 0 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .cat-title-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .cat-chevron {
+    font-size: 13px;
+    color: var(--gold);
+    transition: transform 0.22s ease;
+  }
+
+  .category-block.collapsed .cat-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .category-block.collapsed .category-items {
+    display: none;
+  }
+
+  /* LUXURY EDITORIAL ITEM CARDS */
+  .menu-item {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(139, 90, 43, 0.13);
+    border-radius: 14px;
+    padding: 15px 17px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .menu-item.has-photo {
+    padding: 13px 15px;
+  }
+
+  .menu-item.tappable { cursor: pointer; }
+  .menu-item.tappable:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(26, 23, 20, 0.06);
+    border-color: rgba(139, 90, 43, 0.32);
+  }
+  .menu-item.tappable:active { transform: scale(0.99); }
+
+  .item-thumb-wrap {
+    width: 84px;
+    height: 68px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(139, 90, 43, 0.24);
+    background: rgba(139, 90, 43, 0.07);
+    box-shadow: 0 4px 10px rgba(26, 23, 20, 0.07);
+  }
+
+  .item-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .item-thumb.loaded { opacity: 1; }
+
+  .item-body { flex: 1; min-width: 0; }
+
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--espresso);
+    line-height: 1.2;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
-  
-  .wine-section .item-desc { 
-    color: rgba(244, 241, 234, 0.75);
-    font-size: 13px;
-    font-style: italic;
-    line-height: 1.5;
-    grid-column: 1 / -1;
-  }
-  
-  .wine-section .item-price { 
-    color: #E3C27C; 
-    font-size: 18px; 
+
+  .item-price {
+    font-size: 15px;
     font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
+
+  .item-desc {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.55;
+    margin-top: 5px;
+  }
+
+  .item-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .diet-icon { font-size: 14px; line-height: 1; }
 
   .bio-badge {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    font-weight: 600;
-    color: #4CAF82;
-    border: 1px solid #4CAF82;
-    padding: 2px 6px;
-    border-radius: 12px;
-    letter-spacing: 1px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #5CE09C;
+    border: 1px solid rgba(92, 224, 156, 0.55);
+    background: rgba(92, 224, 156, 0.12);
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.9px;
     text-transform: uppercase;
   }
 
-  @media (max-width: 640px) {
-    .wine-section .wine-main-title { font-size: 26px; }
-    .wine-section .item-name { font-size: 18px; }
+  .tap-hint {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--gold-light);
   }
 
+  /* EMPTY SEARCH STATE */
+  .empty-state { display: none; text-align: center; padding: 50px 20px; color: var(--muted); }
+  .empty-state.visible { display: block; }
+  .empty-state .empty-icon { font-size: 32px; margin-bottom: 10px; color: var(--gold); }
+
+  /* --- SOMMELIER WINE LIST STYLING --- */
+  body.wine-theme .wine-section {
+    background-image: linear-gradient(180deg, rgba(43, 6, 12, 0.78), rgba(74, 14, 23, 0.95)), url('/images/pdf-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: var(--burgundy) !important;
+    margin-top: 14px;
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 -10px 30px rgba(26, 23, 20, 0.22);
+    min-height: 85vh;
+    padding-top: 8px;
+  }
+
+  .wine-section .menu-section { padding: 10px 20px 110px; }
+
+  .wine-section .wine-main-title {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(227, 194, 124, 0.35);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--gold-champagne);
+    text-align: center;
+    margin: 34px 0 16px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    padding: 6px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .wine-section .wine-main-title .cat-chevron { color: var(--gold-champagne); }
+
+  .wine-section .wine-sub-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cream);
+    text-align: center;
+    margin: 24px 0 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wine-section .wine-sub-title::before,
+  .wine-section .wine-sub-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(227, 194, 124, 0.3), transparent);
+  }
+
+  .wine-section .menu-item {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(227, 194, 124, 0.10);
+    border-bottom: 1px dashed rgba(244, 241, 234, 0.18);
+    border-radius: 12px;
+    padding: 15px 14px;
+    margin-bottom: 8px;
+  }
+
+  .wine-section .menu-item.tappable:hover {
+    background: rgba(255, 255, 255, 0.085);
+    border-color: rgba(227, 194, 124, 0.28);
+    box-shadow: none;
+  }
+
+  .wine-section .item-name { color: #FFFFFF; font-size: 21px; }
+  .wine-section .item-price { color: var(--gold-champagne); font-size: 17px; }
+
+  .wine-notes-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .wine-grapes {
+    color: rgba(244, 241, 234, 0.80);
+    font-size: 12.5px;
+    font-style: italic;
+    line-height: 1.45;
+  }
+
+  .wine-abv-pill {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--gold-champagne);
+    border: 1px solid rgba(227, 194, 124, 0.35);
+    background: rgba(227, 194, 124, 0.10);
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+
+  .wine-section .empty-state { color: rgba(245, 241, 232, 0.78); }
+
+  /* FLOATING BACK TO TOP / SECTIONS PILL */
+  .floating-top-btn {
+    position: fixed;
+    right: 18px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 450;
+    background: var(--espresso);
+    color: var(--cream);
+    border: 1px solid var(--gold-light);
+    border-radius: 99px;
+    padding: 11px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 24px rgba(26, 23, 20, 0.28);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .floating-top-btn.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  body.wine-theme .floating-top-btn {
+    background: var(--gold-champagne);
+    color: var(--burgundy-deep);
+    border-color: #FFFFFF;
+  }
+
+  /* ITEM DETAIL MODAL */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(20, 17, 14, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: flex-end;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+  @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-card {
+    background: var(--cream-card);
+    color: var(--espresso);
+    width: 100%;
+    max-width: 500px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    position: relative;
+    max-height: 88vh;
+    overflow-y: auto;
+    animation: slideUp 0.25s ease;
+  }
+  body.wine-theme .modal-card {
+    background: linear-gradient(160deg, #3D0A12, #26050A);
+    color: #FFFFFF;
+    border-color: rgba(227, 194, 124, 0.38);
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .modal-close {
+    position: absolute; top: 12px; right: 12px; z-index: 2;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(26, 23, 20, 0.72); color: #FFFFFF;
+    font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-image { width: 100%; max-height: 290px; object-fit: cover; display: block; }
+  .modal-content { padding: 22px 24px 26px; }
+  .modal-cat { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+  body.wine-theme .modal-cat { color: var(--gold-champagne); }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; line-height: 1.15; }
+  .modal-price { font-size: 20px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+  body.wine-theme .modal-price { color: var(--gold-champagne); }
+  .modal-desc { font-size: 14px; line-height: 1.7; color: var(--text-dim); margin-bottom: 16px; }
+  body.wine-theme .modal-desc { color: rgba(245, 241, 232, 0.88); }
+  .modal-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .modal-badge-pill {
+    font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 99px;
+    border: 1px solid var(--border-gold); background: rgba(139, 90, 43, 0.08);
+  }
+  body.wine-theme .modal-badge-pill {
+    border-color: rgba(227, 194, 124, 0.35); background: rgba(255, 255, 255, 0.08); color: var(--cream);
+  }
+
+  @media (max-width: 640px) {
+    .hero-logo { height: 138px; }
+    .wine-section .wine-main-title { font-size: 25px; }
+    .wine-section .item-name { font-size: 18px; }
+    .item-thumb-wrap { width: 76px; height: 64px; }
+    .session-label { display: none; }
+  }
 </style>
 </head>
 <body>
 
+<div class="privacy-shield" id="privacy-shield">
+  <div class="shield-mark">ai Paladini</div>
+  <p>Taormina • Protected View</p>
+</div>
+
 <div class="gate" id="gate-expired">
-  <div class="gate-icon">⧖</div>
-  <h2>Session <em style="color:var(--gold)">Expired</em></h2>
-  <p>Your access has timed out. Please scan the QR code on your table again.</p>
+  <div class="gate-card">
+    <div class="gate-icon">⧖</div>
+    <h2>Session <em style="color:var(--gold)">Expired</em></h2>
+    <p>Your access has timed out. Please scan the QR code on your table again.</p>
+    <div class="gate-brand">Ai Paladini • Taormina</div>
+  </div>
 </div>
 
 <div class="gate" id="gate-invalid">
-  <div class="gate-icon">✦</div>
-  <h2>Access <em style="color:var(--gold)">Restricted</em></h2>
-  <p>Please scan the table QR code to access the menu. Reloading is disabled.</p>
-</div>
-
-<div class="session-bar" id="session-bar">
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <span class="session-label">Session</span>
-    <span class="timer-text" id="timer-text" style="min-width: 35px;">–:––</span>
-  </div>
-  
-  <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
-  
-  <select id="lang-switcher" onchange="setLanguage(this.value)" style="background: transparent; border: 1px solid rgba(139,90,43,0.3); color: var(--gold); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; cursor: pointer; outline: none;">
-    <option value="en">🇬🇧 EN</option>
-    <option value="it">🇮🇹 IT</option>
-    <option value="es">🇪🇸 ES</option>
-    <option value="de">🇩🇪 DE</option>
-    <option value="fr">🇫🇷 FR</option>
-  </select>
-</div>
-
-<header class="hero" id="main-content">
-  <img src="/ai_paladini_logo_horizontal.png" alt="Ai Paladini Logo" style="height: 220px; margin-bottom: 10px; mix-blend-mode: multiply;" onerror="this.style.display='none'">
-  <p id="subtitle" style="font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); font-weight: 600; text-align: center;">Taormina, Sicily</p>
-</header>
-
-<nav class="nav-tabs" id="nav-container" style="display:none;">
-  </nav>
-
-<div id="search-wrapper" style="display: none; padding: 15px 24px 5px; max-width: 740px; margin: 0 auto;">
-  <div style="position: relative;">
-    <input type="text" id="menu-search" oninput="filterMenu()" placeholder="Search menu..." style="width: 100%; padding: 12px 15px 12px 40px; border: 1px solid rgba(139,90,43,0.3); border-radius: 25px; background: transparent; color: var(--text); font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none; box-sizing: border-box;">
-    <span style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); opacity: 0.5; font-size: 14px;">🔍</span>
+  <div class="gate-card">
+    <div class="gate-icon">✦</div>
+    <h2>Access <em style="color:var(--gold)">Restricted</em></h2>
+    <p>Please scan the table QR code to access the menu. Reloading is disabled.</p>
+    <div class="gate-brand">Ai Paladini • Taormina</div>
   </div>
 </div>
-  
-<div id="dynamic-menu-container"></div>
-  
+
+<div id="app-shell">
+  <div class="session-bar" id="session-bar">
+    <div class="session-meta">
+      <span class="session-dot"></span>
+      <span class="session-label">Session</span>
+      <span class="timer-text" id="timer-text">30:00</span>
+    </div>
+
+    <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+
+    <select id="lang-switcher" class="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
+      <option value="en">🇬🇧 EN</option>
+      <option value="it">🇮🇹 IT</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="de">🇩🇪 DE</option>
+      <option value="fr">🇫🇷 FR</option>
+    </select>
+  </div>
+
+  <header class="hero" id="main-content">
+    <img src="/ai_paladini_logo_horizontal.png" alt="Ai Paladini Logo" class="hero-logo" draggable="false" onerror="this.style.display='none'">
+    <div class="hero-divider">
+      <span class="line"></span>
+      <span class="diamond">✦</span>
+      <span class="line"></span>
+    </div>
+    <p id="subtitle" class="hero-subtitle">Taormina, Sicily</p>
+    <div id="menu-badge" class="hero-menu-tag" style="display:none;"></div>
+  </header>
+
+  <nav class="nav-tabs" id="nav-container" style="display:none;"></nav>
+  <div class="subcat-bar" id="subcat-bar"></div>
+
+  <div id="search-wrapper" class="controls-wrapper" style="display: none;">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="menu-search" class="search-input" oninput="filterMenu()" placeholder="Search menu...">
+      <button type="button" id="search-clear" class="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+    </div>
+    <div class="dietary-pills" id="dietary-pills">
+      <button type="button" class="diet-pill active" data-diet="all" onclick="setDietaryFilter('all', this)">All</button>
+      <button type="button" class="diet-pill" data-diet="veg" onclick="setDietaryFilter('veg', this)">🥕 Vegetarian</button>
+      <button type="button" class="diet-pill" data-diet="vegan" onclick="setDietaryFilter('vegan', this)">🌱 Vegan</button>
+      <button type="button" class="diet-pill" data-diet="gf" onclick="setDietaryFilter('gf', this)">🌾 Gluten-Free</button>
+    </div>
+  </div>
+
+  <div id="skeleton-loader" class="skeleton-container" style="display:none;">
+    <div class="skeleton-heading"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-heading"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+  </div>
+
+  <div id="dynamic-menu-container"></div>
+</div>
+
+<button type="button" id="floating-top-btn" class="floating-top-btn" onclick="scrollToMenuTop()">↑ Sections</button>
+
+<!-- ITEM DETAIL MODAL -->
+<div class="modal-backdrop" id="item-modal" onclick="closeModalBackdrop(event)">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" onclick="closeItemModal()" aria-label="Close">✕</button>
+    <img id="modal-img" class="modal-image" src="" alt="" style="display:none;" draggable="false">
+    <div class="modal-content">
+      <div class="modal-cat" id="modal-cat"></div>
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title"></h3>
+        <div class="modal-price" id="modal-price"></div>
+      </div>
+      <p class="modal-desc" id="modal-desc" style="display:none;"></p>
+      <div class="modal-badges" id="modal-badges"></div>
+    </div>
+  </div>
+</div>
+
 <script>
-  // RELOAD PROTECTION
-  const navEntries = performance.getEntriesByType("navigation");
-  if (navEntries.length > 0 && navEntries[0].type === "reload") {
+  // --- 1. RELOAD PROTECTION (MUST RUN IMMEDIATELY) ---
+  const navEntries = performance.getEntriesByType('navigation');
+  if (navEntries.length > 0 && navEntries[0].type === 'reload') {
     document.getElementById('gate-invalid').classList.add('active');
-    document.getElementById('main-content').style.display = 'none';
+    document.getElementById('app-shell').style.display = 'none';
     window.history.replaceState({}, document.title, window.location.pathname);
-    throw new Error("Reloaded");
+    throw new Error('Reloaded');
   }
-  
-// --- GLOBAL CACHE & I18N ---
-let globalMenuData = [];
-let globalTabsData = [];
-let globalCategoriesData = {}; // { tabKey: [...categories] }
 
-const i18n = {
-  en: { search: "Search menu...", bar: "Bar & Cafe", food: "Pizza & Sandwiches", restaurant: "Restaurant", cocktails: "Cocktails", wine: "Wine List", desserts: "Desserts", sessionExp: "Session Expired", sessionExpDesc: "Your access has timed out. Please scan the QR code on your table again.", subtitle: "Taormina, Sicily" },
-  it: { search: "Cerca nel menù...", bar: "Bar & Caffetteria", food: "Pizza e Panini", restaurant: "Ristorante", cocktails: "Cocktails", wine: "Carta dei Vini", desserts: "Dolci", sessionExp: "Sessione Scaduta", sessionExpDesc: "Il tuo accesso è scaduto. Scansiona nuovamente il QR code al tuo tavolo.", subtitle: "Taormina, Sicilia" },
-  es: { search: "Buscar en el menú...", bar: "Bar y Café", food: "Pizza y Bocadillos", restaurant: "Restaurante", cocktails: "Cócteles", wine: "Carta de Vinos", desserts: "Postres", sessionExp: "Sesión Caducada", sessionExpDesc: "Su acceso ha expirado. Vuelva a escanear el código QR en su mesa.", subtitle: "Taormina, Sicilia" },
-  de: { search: "Menü durchsuchen...", bar: "Bar & Café", food: "Pizza & Sandwiches", restaurant: "Restaurant", cocktails: "Cocktails", wine: "Weinkarte", desserts: "Nachspeisen", sessionExp: "Sitzung Abgelaufen", sessionExpDesc: "Ihr Zugriff ist abgelaufen. Bitte scannen Sie den QR-Code auf Ihrem Tisch erneut.", subtitle: "Taormina, Sizilien" },
-  fr: { search: "Rechercher...", bar: "Bar & Café", food: "Pizza & Sandwichs", restaurant: "Restaurant", cocktails: "Cocktails", wine: "Carte des Vins", desserts: "Desserts", sessionExp: "Session Expirée", sessionExpDesc: "Votre accès a expiré. Veuillez scanner à nouveau le code QR sur votre table.", subtitle: "Taormina, Sicile" }
-};
+  // --- 2. ANTI-SCREENSHOT, ANTI-COPY & PRIVACY BLUR ---
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
 
-// --- LANGUAGE SWITCHER (unchanged logic) ---
-function setLanguage(lang) {
-  const t = i18n[lang] || i18n['en'];
+  document.addEventListener('keydown', e => {
+    const key = (e.key || '').toLowerCase();
+    const isModifier = e.metaKey || e.ctrlKey;
 
-  let activeIndex = 0;
-  const tabs = document.querySelectorAll('.tab-btn');
-  tabs.forEach((btn, index) => {
-    if (btn.classList.contains('active')) activeIndex = index;
+    if (e.key === 'PrintScreen') {
+      e.preventDefault();
+      triggerPrivacyFlash();
+      return false;
+    }
+    if (isModifier && (key === 'p' || key === 's')) {
+      e.preventDefault();
+      return false;
+    }
+    if (isModifier && e.shiftKey && ['3', '4', '5'].includes(key)) {
+      e.preventDefault();
+      triggerPrivacyFlash();
+      return false;
+    }
   });
 
-  tabs.forEach(btn => {
-    const text = btn.innerText.toUpperCase();
-    if (text.includes('BAR') || text.includes('CAFE') || text.includes('CAFFÈ')) btn.innerText = t.bar;
-    if (text.includes('PIZZA') || text.includes('PANINI') || text.includes('SANDWICH')) btn.innerText = t.food;
-    if (text.includes('REST')) btn.innerText = t.restaurant;
-    if (text.includes('COCKTAIL') || text.includes('CÓCTEL')) btn.innerText = t.cocktails;
-  });
+  function triggerPrivacyFlash() {
+    document.body.classList.add('privacy-blurred');
+    setTimeout(() => {
+      if (!document.hidden && document.hasFocus()) {
+        document.body.classList.remove('privacy-blurred');
+      }
+    }, 1800);
+  }
 
-  const searchBox = document.getElementById('menu-search');
-  if (searchBox) searchBox.placeholder = t.search;
-
-  const subtitleElement = document.getElementById('subtitle');
-  if(subtitleElement) {
-    const urlParams = new URLSearchParams(window.location.search);
-    if(urlParams.get('menu') === 'wine') {
-      subtitleElement.innerHTML = `${t.wine.toUpperCase()}<br><span style="font-size: 10px; letter-spacing: 5px; color: var(--gold); display: block; margin-top: 5px;">${t.subtitle}</span>`;
+  function updatePrivacyState() {
+    if (document.hidden || !document.hasFocus()) {
+      document.body.classList.add('privacy-blurred');
     } else {
-      subtitleElement.innerText = t.subtitle;
+      document.body.classList.remove('privacy-blurred');
     }
   }
+  document.addEventListener('visibilitychange', updatePrivacyState);
+  window.addEventListener('blur', () => document.body.classList.add('privacy-blurred'));
+  window.addEventListener('focus', () => {
+    if (!document.hidden) document.body.classList.remove('privacy-blurred');
+  });
 
-  const expGate = document.getElementById('gate-expired');
-  if(expGate) {
-    expGate.querySelector('h2').innerHTML = `${t.sessionExp.split(' ')[0]} <em style="color:var(--gold)">${t.sessionExp.split(' ').slice(1).join(' ')}</em>`;
-    expGate.querySelector('p').innerText = t.sessionExpDesc;
-  }
-
-  renderMenu();
-
-  const menuType = new URLSearchParams(window.location.search).get('menu');
-  if (menuType !== 'wine' && menuType !== 'desserts') {
-    if (tabs[activeIndex]) tabs[activeIndex].click();
-  }
-}
-
-  function getToken() { return new URLSearchParams(window.location.search).get('token'); }
-  function getMenuType() { return new URLSearchParams(window.location.search).get('menu') || 'main'; }
-
+  // --- 3. GLOBAL STATE & I18N ---
+  let globalMenuData = [];
+  let globalTabsData = [];
+  let globalCategoriesData = {};
+  let activeDietFilter = 'all';
+  let activeTabKey = '';
   let sessionExpiry = null;
   let timerInterval = null;
+  let hasMainNavTabs = false;
 
+  const i18n = {
+    en: {
+      search: 'Search dishes, wines, ingredients...',
+      bar: 'Bar & Cafe',
+      food: 'Pizza & Sandwiches',
+      restaurant: 'Restaurant',
+      cocktails: 'Cocktails & Spirits',
+      wine: 'Wine List',
+      desserts: 'Desserts & Pastries',
+      sessionExp: 'Session Expired',
+      sessionExpDesc: 'Your access has timed out. Please scan the QR code on your table again.',
+      subtitle: 'Taormina, Sicily',
+      all: 'All',
+      veg: '🥕 Vegetarian',
+      vegan: '🌱 Vegan',
+      gf: '🌾 Gluten-Free',
+      empty: 'No items match your current search or filter.',
+      tapDetails: 'Tap for details',
+      topBtn: '↑ Sections'
+    },
+    it: {
+      search: 'Cerca piatti, vini, ingredienti...',
+      bar: 'Bar & Caffetteria',
+      food: 'Pizza e Panini',
+      restaurant: 'Ristorante',
+      cocktails: 'Cocktails & Liquori',
+      wine: 'Carta dei Vini',
+      desserts: 'Dolci & Pasticceria',
+      sessionExp: 'Sessione Scaduta',
+      sessionExpDesc: 'Il tuo accesso è scaduto. Scansiona nuovamente il QR code al tuo tavolo.',
+      subtitle: 'Taormina, Sicilia',
+      all: 'Tutti',
+      veg: '🥕 Vegetariano',
+      vegan: '🌱 Vegano',
+      gf: '🌾 Senza Glutine',
+      empty: 'Nessun risultato trovato per la ricerca attuale.',
+      tapDetails: 'Tocca per i dettagli',
+      topBtn: '↑ Sezioni'
+    },
+    es: {
+      search: 'Buscar platos, vinos, ingredientes...',
+      bar: 'Bar y Café',
+      food: 'Pizza y Bocadillos',
+      restaurant: 'Restaurante',
+      cocktails: 'Cócteles & Licores',
+      wine: 'Carta de Vinos',
+      desserts: 'Postres y Repostería',
+      sessionExp: 'Sesión Caducada',
+      sessionExpDesc: 'Su acceso ha expirado. Vuelva a escanear el código QR en su mesa.',
+      subtitle: 'Taormina, Sicilia',
+      all: 'Todos',
+      veg: '🥕 Vegetariano',
+      vegan: '🌱 Vegano',
+      gf: '🌾 Sin Gluten',
+      empty: 'No hay artículos que coincidan con su búsqueda.',
+      tapDetails: 'Toca para ver detalles',
+      topBtn: '↑ Secciones'
+    },
+    de: {
+      search: 'Gerichte, Weine, Zutaten suchen...',
+      bar: 'Bar & Café',
+      food: 'Pizza & Sandwiches',
+      restaurant: 'Restaurant',
+      cocktails: 'Cocktails & Spirituosen',
+      wine: 'Weinkarte',
+      desserts: 'Desserts & Gebäck',
+      sessionExp: 'Sitzung Abgelaufen',
+      sessionExpDesc: 'Ihr Zugriff ist abgelaufen. Bitte scannen Sie den QR-Code auf Ihrem Tisch erneut.',
+      subtitle: 'Taormina, Sizilien',
+      all: 'Alle',
+      veg: '🥕 Vegetarisch',
+      vegan: '🌱 Vegan',
+      gf: '🌾 Glutenfrei',
+      empty: 'Keine passenden Einträge gefunden.',
+      tapDetails: 'Für Details tippen',
+      topBtn: '↑ Bereiche'
+    },
+    fr: {
+      search: 'Rechercher plats, vins, ingrédients...',
+      bar: 'Bar & Café',
+      food: 'Pizza & Sandwichs',
+      restaurant: 'Restaurant',
+      cocktails: 'Cocktails & Spiritueux',
+      wine: 'Carte des Vins',
+      desserts: 'Desserts & Pâtisseries',
+      sessionExp: 'Session Expirée',
+      sessionExpDesc: 'Votre accès a expiré. Veuillez scanner à nouveau le code QR sur votre table.',
+      subtitle: 'Taormina, Sicile',
+      all: 'Tous',
+      veg: '🥕 Végétarien',
+      vegan: '🌱 Végan',
+      gf: '🌾 Sans Gluten',
+      empty: 'Aucun article ne correspond à votre recherche.',
+      tapDetails: 'Appuyer pour plus de détails',
+      topBtn: '↑ Sections'
+    }
+  };
+
+  function getToken() { return new URLSearchParams(window.location.search).get('token'); }
+  function getMenuType() { return (new URLSearchParams(window.location.search).get('menu') || 'main').toLowerCase(); }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function slugify(str) {
+    return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function getLocalizedTabLabel(tab, lang) {
+    const t = i18n[lang] || i18n.en;
+    if (t[tab.key]) return t[tab.key];
+    return tab.label;
+  }
+
+  function setLanguage(lang) {
+    const t = i18n[lang] || i18n.en;
+    const menuType = getMenuType();
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const key = btn.dataset.tabKey;
+      const tabObj = globalTabsData.find(item => item.key === key);
+      if (tabObj) btn.innerText = getLocalizedTabLabel(tabObj, lang).toUpperCase();
+    });
+
+    const searchBox = document.getElementById('menu-search');
+    if (searchBox) searchBox.placeholder = t.search;
+
+    const topBtn = document.getElementById('floating-top-btn');
+    if (topBtn) topBtn.innerText = t.topBtn;
+
+    document.querySelectorAll('.diet-pill').forEach(pill => {
+      const d = pill.dataset.diet;
+      if (t[d]) pill.innerText = t[d];
+    });
+
+    const subtitleEl = document.getElementById('subtitle');
+    const badgeEl = document.getElementById('menu-badge');
+    if (subtitleEl) subtitleEl.innerText = t.subtitle;
+
+    if (badgeEl) {
+      if (menuType === 'wine') {
+        badgeEl.innerText = t.wine;
+        badgeEl.style.display = 'inline-block';
+      } else if (menuType === 'desserts') {
+        badgeEl.innerText = t.desserts;
+        badgeEl.style.display = 'inline-block';
+      } else if (menuType === 'cocktails') {
+        badgeEl.innerText = t.cocktails;
+        badgeEl.style.display = 'inline-block';
+      } else {
+        badgeEl.style.display = 'none';
+      }
+    }
+
+    const expGate = document.getElementById('gate-expired');
+    if (expGate) {
+      const parts = t.sessionExp.split(' ');
+      expGate.querySelector('h2').innerHTML = `${parts[0]} <em style="color:var(--gold)">${parts.slice(1).join(' ')}</em>`;
+      expGate.querySelector('p').innerText = t.sessionExpDesc;
+    }
+
+    if (globalMenuData.length > 0) {
+      renderMenu();
+      renderSubcatBar();
+      filterMenu();
+    }
+  }
+
+  // --- 4. SESSION INIT & COUNTDOWN ---
   async function initSession() {
     const token = getToken();
-    if (!token) return document.getElementById('gate-invalid').classList.add('active');
-
-    const res = await fetch(`/api/session?token=${token}`);
-    const data = await res.json();
-    
-    if (!data.valid) {
-      document.getElementById('main-content').style.display = 'none';
-      return document.getElementById('gate-expired').classList.add('active');
+    if (!token) {
+      document.getElementById('app-shell').style.display = 'none';
+      document.getElementById('gate-invalid').classList.add('active');
+      return;
     }
 
-    sessionExpiry = data.expiry;
-    document.getElementById('nav-container').style.display = 'flex';
-    document.getElementById('search-wrapper').style.display = 'block';
-    
-    const userLang = navigator.language || navigator.userLanguage;
-    const langCode = userLang.split('-')[0];
-    if(i18n[langCode]) {
-      document.getElementById('lang-switcher').value = langCode;
-      setLanguage(langCode);
-    } else {
-      setLanguage('en');
-    }
+    try {
+      const res = await fetch(`/api/session?token=${encodeURIComponent(token)}`);
+      const data = await res.json();
 
-    fetchMenu();
-    startTimer();
-  }
-  
-// --- FETCH MENU & CATEGORIES ---
-async function fetchMenu() {
-  try {
-    const menuRes = await fetch('/api/menu');
-    globalMenuData = await menuRes.json();
-
-    const tabsRes = await fetch('/api/tabs');
-    globalTabsData = await tabsRes.json();
-
-    for (const tab of globalTabsData) {
-      const catRes = await fetch(`/api/categories/${tab.key}`);
-      globalCategoriesData[tab.key] = await catRes.json();
-    }
-
-    // NEW: Dynamically build the navigation buttons based on the QR Code scanned!
-    const navContainer = document.getElementById('nav-container');
-    navContainer.innerHTML = ''; 
-    
-    const sortedTabs = [...globalTabsData].sort((a, b) => a.sortOrder - b.sortOrder);
-    
-    const urlParams = new URLSearchParams(window.location.search);
-    const menuType = urlParams.get('menu');
-    
-    // STRICT FILTERING: Only show the correct tabs for the correct QR code
-    let visibleTabs = [];
-    if (menuType === 'wine') {
-      visibleTabs = sortedTabs.filter(t => t.key === 'wine');
-    } else if (menuType === 'desserts') {
-      visibleTabs = sortedTabs.filter(t => t.key === 'desserts');
-    } else {
-      // Main Menu: Hide wine and desserts
-      visibleTabs = sortedTabs.filter(t => t.key !== 'wine' && t.key !== 'desserts');
-    }
-
-    visibleTabs.forEach((tab, index) => {
-      const btn = document.createElement('button');
-      btn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
-      btn.id = `${tab.key}-tab`;
-      btn.innerText = tab.label.toUpperCase();
-      btn.onclick = function() { showTab(tab.key, this); };
-      navContainer.appendChild(btn);
-    });
-
-    renderMenu();
-  } catch (err) {
-    console.error('Error fetching menu:', err);
-  }
-}
-
-// --- RENDER MENU WITH SORTING ---
-function renderMenu() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const menuType = urlParams.get('menu');
-
-  const container = document.getElementById('dynamic-menu-container');
-  if (!container) return;
-  container.innerHTML = '';
-
-  let tabs = [];
-  let activeTabName = '';
-
-  // Cleanly determine which sections to draw based on the QR code
-  if (menuType === 'wine') {
-    document.body.classList.add('wine-theme');
-    tabs = ['wine'];
-    activeTabName = 'wine';
-    container.classList.add('wine-section');
-  } else if (menuType === 'desserts') {
-    tabs = ['desserts'];
-    activeTabName = 'desserts';
-  } else {
-    // Main Menu: Render all tabs EXCEPT wine and desserts
-    tabs = globalTabsData.map(t => t.key).filter(k => k !== 'wine' && k !== 'desserts');
-    
-    // Find which tab is active based on the newly generated buttons
-    const activeBtn = document.querySelector('.tab-btn.active');
-    if (activeBtn) {
-      activeTabName = activeBtn.id.replace('-tab', '');
-    } else if (tabs.length > 0) {
-      activeTabName = tabs[0];
-    }
-  }
-
-  const currentLang = document.getElementById('lang-switcher') ? document.getElementById('lang-switcher').value : 'en';
-
-  tabs.forEach(tab => {
-    // ... THE REST OF YOUR EXISTING RENDERMENU CODE CONTINUES HERE ...
-    // (Do not delete anything below this point!)
-    const section = document.createElement('section');
-    section.className = `menu-section ${tab === activeTabName ? 'active' : ''}`;
-    section.id = `section-${tab}`;
-
-    // DEFAULT: Pull items for this tab, filter by availability
-    let tabItems = globalMenuData.filter(i => i.tab === tab && i.available);
-
-    // CRITICAL: Desserts menu special filtering
-    // Keeps Colazione items but excludes eggs/omelettes from breakfast
-    if (menuType === 'desserts') {
-      tabItems = globalMenuData.filter(i => {
-        if (!i.available) return false;
-        if (i.tab === 'desserts') return true;
-        if (i.category && i.category.includes('Colazione')) {
-          const itemName = i.name.toLowerCase();
-          if (itemName.includes('uova') || itemName.includes('omelette')) return false;
-          return true; 
-        }
-        return false;
-      });
-    }
-
-    let html = '';
-
-    if (tab === 'wine') {
-      // --- WINE MENU RENDERING ---
-      const mainCats = [...new Set(tabItems.map(i => i.category.split(' - ')[0]))];
-      
-      // Sort main categories by Category.sortOrder from database
-      mainCats.sort((a, b) => {
-        const catA = globalCategoriesData['wine']?.find(c => c.name.split(' - ')[0] === a);
-        const catB = globalCategoriesData['wine']?.find(c => c.name.split(' - ')[0] === b);
-        const orderA = catA ? catA.sortOrder : 999;
-        const orderB = catB ? catB.sortOrder : 999;
-        return orderA - orderB;
-      });
-
-      mainCats.forEach(mainCat => {
-        html += `<div class="wine-main-title">${mainCat}</div>`;
-        const subCats = [...new Set(tabItems.filter(i => i.category.startsWith(mainCat)).map(i => i.category.split(' - ')[1] || ''))];
-        
-        subCats.sort((a, b) => {
-          const targetA = a ? `${mainCat} - ${a}` : mainCat;
-          const targetB = b ? `${mainCat} - ${b}` : mainCat;
-          const catA = globalCategoriesData['wine']?.find(c => c.name === targetA);
-          const catB = globalCategoriesData['wine']?.find(c => c.name === targetB);
-          const orderA = catA ? catA.sortOrder : 999;
-          const orderB = catB ? catB.sortOrder : 999;
-          return orderA - orderB;
-        });
-
-        subCats.forEach(subCat => {
-          if (subCat) html += `<div class="wine-sub-title">${subCat}</div>`;
-          const targetCategory = subCat ? `${mainCat} - ${subCat}` : mainCat;
-
-          // Sort items within this category by sortOrder
-          const catItems = tabItems.filter(i => i.category === targetCategory);
-          catItems.sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
-
-          catItems.forEach(item => {
-            let selectedDesc = item.desc_en || item.desc_it || item.desc || '';
-            if (currentLang === 'it' && item.desc_it) selectedDesc = item.desc_it;
-            if (currentLang === 'es' && item.desc_es) selectedDesc = item.desc_es;
-            if (currentLang === 'de' && item.desc_de) selectedDesc = item.desc_de;
-            if (currentLang === 'fr' && item.desc_fr) selectedDesc = item.desc_fr;
-
-            let badges = '';
-            if (item.isVegetarian) badges += '<span title="Vegetarian" style="font-size: 16px; margin-left: 4px;">🥕</span>';
-            if (item.isVegan) badges += '<span title="Vegan" style="font-size: 16px; margin-left: 4px;">🌱</span>';
-            if (item.isGlutenFree) badges += '<span title="Gluten-Free" style="font-size: 16px; margin-left: 4px;">🌾</span>';
-
-            const isBio = (item.name && item.name.includes('BIO')) || (item.desc && item.desc.includes('BIO')) || (item.desc_it && item.desc_it.includes('BIO')) || (item.desc_en && item.desc_en.includes('BIO'));
-            if (isBio) badges += '<span class="bio-badge" style="margin-left: 6px;">🍃 BIO</span>';
-
-            let cleanName = item.name ? item.name.replace(/\bBIO\b/g, '').trim() : '';
-            let cleanDesc = selectedDesc ? selectedDesc.replace(/\bBIO\b/g, '').trim() : '';
-
-            html += `
-              <div class="menu-item" onclick="trackClick('${item.id}')">
-                <div class="item-name">${cleanName} ${badges}</div>
-                <div class="item-price">${item.price}</div>
-                ${cleanDesc ? `<div class="item-desc">${cleanDesc}</div>` : ''}
-              </div>
-            `;
-          });
-        });
-      });
-    } else {
-      // --- REGULAR MENU RENDERING ---
-      let categories = [...new Set(tabItems.map(i => i.category))];
-      
-      // Sort categories by their sortOrder from the Category database
-      categories.sort((a, b) => {
-        const catA = globalCategoriesData[tab]?.find(c => c.name === a);
-        const catB = globalCategoriesData[tab]?.find(c => c.name === b);
-        const orderA = catA ? catA.sortOrder : 999;
-        const orderB = catB ? catB.sortOrder : 999;
-        return orderA - orderB;
-      });
-
-      // Special handling for Desserts menu: custom category order
-      if (menuType === 'desserts') {
-        const order = ['Gelateria / Ice cream', 'Dolci / Desserts', 'Colazione / Breakfast'];
-        categories.sort((a, b) => {
-          let valA = order.includes(a) ? order.indexOf(a) : 99;
-          let valB = order.includes(b) ? order.indexOf(b) : 99;
-          return valA - valB;
-        });
-      }
-
-      categories.forEach(cat => {
-        let displayCat = cat;
-        if (menuType === 'desserts' && cat === 'Colazione / Breakfast') {
-          displayCat = 'Pasticceria / Pastries'; 
-        }
-
-        html += `<div class="category-title">${displayCat}</div>`;
-        
-        // Sort items within category by their sortOrder field
-        const catItems = tabItems.filter(i => i.category === cat);
-        catItems.sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
-
-        catItems.forEach(item => {
-          let selectedDesc = item.desc_en || item.desc_it || item.desc || '';
-          if (currentLang === 'it' && item.desc_it) selectedDesc = item.desc_it;
-          if (currentLang === 'es' && item.desc_es) selectedDesc = item.desc_es;
-          if (currentLang === 'de' && item.desc_de) selectedDesc = item.desc_de;
-          if (currentLang === 'fr' && item.desc_fr) selectedDesc = item.desc_fr;
-
-          let badges = '';
-          if (item.isVegetarian) badges += '<span title="Vegetarian" style="font-size: 16px; margin-left: 4px;">🥕</span>';
-          if (item.isVegan) badges += '<span title="Vegan" style="font-size: 16px; margin-left: 4px;">🌱</span>';
-          if (item.isGlutenFree) badges += '<span title="Gluten-Free" style="font-size: 16px; margin-left: 4px;">🌾</span>';
-
-          const isBio = item.name && item.name.includes('BIO');
-          if (isBio) badges += '<span class="bio-badge" style="margin-left: 6px;">🍃 BIO</span>';
-          let cleanName = item.name ? item.name.replace(/\bBIO\b/g, '').trim() : '';
-
-          html += `
-            <div class="menu-item" onclick="trackClick('${item.id}')">
-              ${item.image ? `<img src="${item.image}" alt="${cleanName}" class="item-image">` : ''}
-              <div class="item-name">${cleanName} ${badges}</div>
-              <div class="item-price">${item.price}</div>
-              ${selectedDesc ? `<div class="item-desc">${selectedDesc}</div>` : ''}
-            </div>
-          `;
-        });
-      });
-    }
-    section.innerHTML = html;
-    container.appendChild(section);
-  });
-}
-
-  // --- SEARCH FILTER (unchanged) ---
-  function filterMenu() {
-    const query = document.getElementById('menu-search').value.toLowerCase();
-    const items = document.querySelectorAll('.menu-item');
-    const titles = document.querySelectorAll('.category-title, .wine-main-title, .wine-sub-title');
-    
-    items.forEach(item => {
-      const text = item.innerText.toLowerCase();
-      if (text.includes(query)) {
-        item.style.display = '';
-      } else {
-        item.style.display = 'none';
-      }
-    });
-
-    titles.forEach(title => {
-      title.style.display = query.length > 0 ? 'none' : '';
-    });
-  }
-  
-  function showTab(name, btn) {
-    document.getElementById('menu-search').value = '';
-    filterMenu();
-    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('section-' + name).classList.add('active');
-    btn.classList.add('active');
-  }
-
-  function startTimer() {
-    timerInterval = setInterval(() => {
-      const remaining = sessionExpiry - Date.now();
-      if (remaining <= 0) {
-        clearInterval(timerInterval);
-        document.querySelectorAll('.menu-section').forEach(s => s.style.display = 'none');
-        document.getElementById('nav-container').style.display = 'none';
-        document.getElementById('session-bar').style.display = 'none';
+      if (!data.valid) {
+        document.getElementById('app-shell').style.display = 'none';
         document.getElementById('gate-expired').classList.add('active');
         return;
       }
-      const mins = Math.floor(remaining / 60000);
-      const secs = Math.floor((remaining % 60000) / 1000);
-      document.getElementById('timer-text').textContent = `${mins}:${String(secs).padStart(2, '0')}`;
-      document.getElementById('timer-fill').style.width = Math.max(0, (remaining / (30*60*1000)) * 100) + '%';
-    }, 1000);
+
+      sessionExpiry = data.expiry;
+      document.getElementById('search-wrapper').style.display = 'block';
+      document.getElementById('skeleton-loader').style.display = 'block';
+
+      const userLang = navigator.language || navigator.userLanguage || 'en';
+      const langCode = userLang.split('-')[0].toLowerCase();
+      const switcher = document.getElementById('lang-switcher');
+      if (i18n[langCode]) {
+        switcher.value = langCode;
+        setLanguage(langCode);
+      } else {
+        switcher.value = 'en';
+        setLanguage('en');
+      }
+
+      startTimer();
+      await fetchMenu();
+    } catch (err) {
+      console.error('Session verification error:', err);
+      document.getElementById('app-shell').style.display = 'none';
+      document.getElementById('gate-invalid').classList.add('active');
+    }
   }
 
-  document.addEventListener('contextmenu', e => e.preventDefault());
+  // --- 5. FETCH MENU, TABS & CATEGORIES ---
+  async function fetchMenu() {
+    try {
+      const [menuRes, tabsRes] = await Promise.all([
+        fetch('/api/menu'),
+        fetch('/api/tabs')
+      ]);
+      globalMenuData = await menuRes.json();
+      globalTabsData = await tabsRes.json();
+
+      await Promise.all(
+        globalTabsData.map(async tab => {
+          const catRes = await fetch(`/api/categories/${encodeURIComponent(tab.key)}`);
+          globalCategoriesData[tab.key] = await catRes.json();
+        })
+      );
+
+      const navContainer = document.getElementById('nav-container');
+      navContainer.innerHTML = '';
+
+      const sortedTabs = [...globalTabsData].sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
+      const menuType = getMenuType();
+      const currentLang = document.getElementById('lang-switcher').value || 'en';
+
+      // STRICT QR MENU ISOLATION
+      let visibleTabs = [];
+      if (menuType === 'wine') {
+        visibleTabs = sortedTabs.filter(t => t.key === 'wine');
+      } else if (menuType === 'desserts') {
+        visibleTabs = sortedTabs.filter(t => t.key === 'desserts');
+      } else if (menuType === 'cocktails') {
+        visibleTabs = sortedTabs.filter(t => t.key === 'cocktails');
+      } else {
+        visibleTabs = sortedTabs.filter(t => !['wine', 'desserts', 'cocktails'].includes(t.key));
+      }
+
+      if (visibleTabs.length > 0 && !activeTabKey) {
+        activeTabKey = visibleTabs[0].key;
+      }
+
+      visibleTabs.forEach(tab => {
+        const btn = document.createElement('button');
+        btn.className = `tab-btn ${tab.key === activeTabKey ? 'active' : ''}`;
+        btn.id = `${tab.key}-tab`;
+        btn.dataset.tabKey = tab.key;
+        btn.innerText = getLocalizedTabLabel(tab, currentLang).toUpperCase();
+        btn.onclick = function() { showTab(tab.key, this); };
+        navContainer.appendChild(btn);
+      });
+
+      hasMainNavTabs = visibleTabs.length > 1;
+      navContainer.style.display = hasMainNavTabs ? 'flex' : 'none';
+      document.getElementById('skeleton-loader').style.display = 'none';
+
+      renderMenu();
+      renderSubcatBar();
+      filterMenu();
+    } catch (err) {
+      console.error('Error fetching menu:', err);
+      document.getElementById('skeleton-loader').style.display = 'none';
+    }
+  }
+
+  function getItemDescription(item, lang) {
+    let selectedDesc = item.desc_en || item.desc_it || item.desc || '';
+    if (lang === 'it' && item.desc_it) selectedDesc = item.desc_it;
+    if (lang === 'es' && item.desc_es) selectedDesc = item.desc_es;
+    if (lang === 'de' && item.desc_de) selectedDesc = item.desc_de;
+    if (lang === 'fr' && item.desc_fr) selectedDesc = item.desc_fr;
+    return selectedDesc;
+  }
+
+  function isBasicDrinkCategory(item) {
+    const cat = (item.category || '').toLowerCase();
+    const name = (item.name || '').toLowerCase();
+    if (item.tab === 'wine' || item.tab === 'cocktails') return true;
+    if (item.tab === 'bar' && (
+      cat.includes('bevande') || cat.includes('soft drink') ||
+      cat.includes('birre') || cat.includes('beer') ||
+      cat.includes('vini') || cat.includes('wine') ||
+      cat.includes('caffetteria') || cat.includes('coffee')
+    )) {
+      if (name.includes('soia') || name.includes('mandorla')) return false;
+      return true;
+    }
+    return false;
+  }
+
+  function parseWineNotes(desc) {
+    if (!desc) return { notes: '', abv: '' };
+    const abvMatch = desc.match(/,?\s*(vol\.?\s*[\d,.]+\s*%)/i);
+    if (!abvMatch) return { notes: desc.trim(), abv: '' };
+    const abv = abvMatch[1].replace(/\s+/g, ' ').trim();
+    const notes = desc.replace(abvMatch[0], '').replace(/,\s*$/, '').trim();
+    return { notes, abv };
+  }
+
+  function buildItemCardHtml(item, currentLang, isWineView) {
+    const t = i18n[currentLang] || i18n.en;
+    const rawDesc = getItemDescription(item, currentLang);
+    const isBio =
+      (item.name && item.name.includes('BIO')) ||
+      (isWineView && (
+        (item.desc && item.desc.includes('BIO')) ||
+        (item.desc_it && item.desc_it.includes('BIO')) ||
+        (item.desc_en && item.desc_en.includes('BIO'))
+      ));
+
+    const cleanName = item.name ? item.name.replace(/\bBIO\b/g, '').trim() : '';
+    const cleanDesc = isWineView && rawDesc ? rawDesc.replace(/\bBIO\b/g, '').trim() : rawDesc;
+
+    let badges = '';
+    if (!isBasicDrinkCategory(item)) {
+      if (item.isVegetarian) badges += '<span class="diet-icon" title="Vegetarian">🥕</span>';
+      if (item.isVegan) badges += '<span class="diet-icon" title="Vegan">🌱</span>';
+      if (item.isGlutenFree) badges += '<span class="diet-icon" title="Gluten-Free">🌾</span>';
+    }
+    if (isBio) badges += '<span class="bio-badge">🍃 BIO</span>';
+
+    const showPhoto = !isWineView && Boolean(item.image);
+    const hasDetail = Boolean(item.image || cleanDesc);
+
+    let descMarkup = '';
+    if (isWineView && cleanDesc) {
+      const { notes, abv } = parseWineNotes(cleanDesc);
+      descMarkup = `
+        <div class="wine-notes-row">
+          ${notes ? `<span class="wine-grapes">${escapeHtml(notes)}</span>` : ''}
+          ${abv ? `<span class="wine-abv-pill">${escapeHtml(abv)}</span>` : ''}
+        </div>
+      `;
+    } else if (cleanDesc) {
+      descMarkup = `<div class="item-desc">${escapeHtml(cleanDesc)}</div>`;
+    }
+
+    return `
+      <div class="menu-item ${hasDetail ? 'tappable' : ''} ${showPhoto ? 'has-photo' : ''}"
+           data-id="${escapeHtml(item.id)}"
+           data-veg="${item.isVegetarian ? '1' : '0'}"
+           data-vegan="${item.isVegan ? '1' : '0'}"
+           data-gf="${item.isGlutenFree ? '1' : '0'}"
+           onclick="handleItemTap('${escapeHtml(item.id)}')">
+        ${showPhoto ? `
+          <div class="item-thumb-wrap">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(cleanName)}" class="item-thumb" loading="lazy" draggable="false" onload="this.classList.add('loaded')" onerror="this.parentElement.style.display='none'">
+          </div>
+        ` : ''}
+        <div class="item-body">
+          <div class="item-header">
+            <div class="item-name">
+              <span>${escapeHtml(cleanName)}</span>
+              ${badges ? `<span class="item-badges">${badges}</span>` : ''}
+            </div>
+            <div class="item-price">${escapeHtml(item.price)}</div>
+          </div>
+          ${descMarkup}
+          ${item.image ? `<span class="tap-hint">${escapeHtml(t.tapDetails)} ›</span>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function getItemsForTab(tabKey, menuType) {
+    const collected = [];
+    const seen = new Set();
+
+    globalMenuData.forEach(item => {
+      if (!item.available) return;
+
+      // Primary placement
+      if (item.tab === tabKey) {
+        const key = `${item.id}::${item.category}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          collected.push({ ...item, effectiveCategory: item.category });
+        }
+      }
+
+      // Secondary cross-listed placements
+      if (Array.isArray(item.additionalPlacements)) {
+        item.additionalPlacements.forEach(p => {
+          if (p && p.tab === tabKey && p.category) {
+            if (menuType === 'desserts') {
+              const lower = (item.name || '').toLowerCase();
+              if (lower.includes('uova') || lower.includes('omelette')) return;
+            }
+            const key = `${item.id}::${p.category}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              collected.push({ ...item, effectiveCategory: p.category });
+            }
+          }
+        });
+      }
+
+      // Legacy fallback: include Colazione pastries in desserts even if an item wasn't migrated yet
+      if (menuType === 'desserts' && tabKey === 'desserts' && item.tab !== 'desserts' && item.category && item.category.includes('Colazione')) {
+        const lower = (item.name || '').toLowerCase();
+        if (lower.includes('uova') || lower.includes('omelette')) return;
+        const alreadyCrossListed = Array.isArray(item.additionalPlacements) && item.additionalPlacements.some(p => p.tab === 'desserts');
+        if (!alreadyCrossListed) {
+          const catName = 'Pasticceria / Pastries';
+          const key = `${item.id}::${catName}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            collected.push({ ...item, effectiveCategory: catName });
+          }
+        }
+      }
+    });
+
+    return collected;
+  }
+
+  // --- 6. RENDER MENU ---
+  function renderMenu() {
+    const menuType = getMenuType();
+    const container = document.getElementById('dynamic-menu-container');
+    if (!container) return;
+    container.innerHTML = '';
+
+    let tabs = [];
+    if (menuType === 'wine') {
+      document.body.classList.add('wine-theme');
+      container.classList.add('wine-section');
+      tabs = ['wine'];
+      activeTabKey = 'wine';
+    } else if (menuType === 'desserts') {
+      document.body.classList.remove('wine-theme');
+      container.classList.remove('wine-section');
+      tabs = ['desserts'];
+      activeTabKey = 'desserts';
+    } else if (menuType === 'cocktails') {
+      document.body.classList.remove('wine-theme');
+      container.classList.remove('wine-section');
+      tabs = ['cocktails'];
+      activeTabKey = 'cocktails';
+    } else {
+      document.body.classList.remove('wine-theme');
+      container.classList.remove('wine-section');
+      const sortedTabs = [...globalTabsData].sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
+      tabs = sortedTabs.map(t => t.key).filter(k => !['wine', 'desserts', 'cocktails'].includes(k));
+      if (!tabs.includes(activeTabKey) && tabs.length > 0) {
+        activeTabKey = tabs[0];
+      }
+    }
+
+    const currentLang = document.getElementById('lang-switcher')?.value || 'en';
+    const t = i18n[currentLang] || i18n.en;
+
+    tabs.forEach(tab => {
+      const section = document.createElement('section');
+      section.className = `menu-section ${tab === activeTabKey ? 'active' : ''}`;
+      section.id = `section-${tab}`;
+
+      const tabItems = getItemsForTab(tab, menuType);
+      let html = '';
+
+      if (tab === 'wine') {
+        const mainCats = [...new Set(tabItems.map(i => (i.effectiveCategory || '').split(' - ')[0]))];
+        mainCats.sort((a, b) => {
+          const catA = globalCategoriesData['wine']?.find(c => c.name.split(' - ')[0] === a);
+          const catB = globalCategoriesData['wine']?.find(c => c.name.split(' - ')[0] === b);
+          return (catA ? catA.sortOrder : 999) - (catB ? catB.sortOrder : 999);
+        });
+
+        mainCats.forEach(mainCat => {
+          const blockId = `cat-${tab}-${slugify(mainCat)}`;
+          const shortLabel = mainCat.split('/')[0].trim();
+          let mainHtml = '';
+          const subCats = [...new Set(
+            tabItems
+              .filter(i => (i.effectiveCategory || '').split(' - ')[0] === mainCat)
+              .map(i => (i.effectiveCategory || '').split(' - ')[1] || '')
+          )];
+
+          subCats.sort((a, b) => {
+            const targetA = a ? `${mainCat} - ${a}` : mainCat;
+            const targetB = b ? `${mainCat} - ${b}` : mainCat;
+            const catA = globalCategoriesData['wine']?.find(c => c.name === targetA);
+            const catB = globalCategoriesData['wine']?.find(c => c.name === targetB);
+            return (catA ? catA.sortOrder : 999) - (catB ? catB.sortOrder : 999);
+          });
+
+          let totalCount = 0;
+          subCats.forEach(subCat => {
+            const targetCategory = subCat ? `${mainCat} - ${subCat}` : mainCat;
+            const catItems = tabItems
+              .filter(i => i.effectiveCategory === targetCategory)
+              .sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
+
+            totalCount += catItems.length;
+            const itemsHtml = catItems.map(item => buildItemCardHtml(item, currentLang, true)).join('');
+            mainHtml += `
+              <div class="wine-sub-block">
+                ${subCat ? `<div class="wine-sub-title">${escapeHtml(subCat)}</div>` : ''}
+                ${itemsHtml}
+              </div>
+            `;
+          });
+
+          html += `
+            <div class="category-block" id="${blockId}" data-pill-label="${escapeHtml(shortLabel)}">
+              <button type="button" class="wine-main-title" onclick="toggleCategoryCollapse(this)">
+                <span>${escapeHtml(mainCat)}</span>
+                <span class="cat-title-meta"><span>${totalCount}</span><span class="cat-chevron">▾</span></span>
+              </button>
+              <div class="category-items">${mainHtml}</div>
+            </div>
+          `;
+        });
+      } else {
+        let categories = [...new Set(tabItems.map(i => i.effectiveCategory))];
+
+        categories.sort((a, b) => {
+          const catA = globalCategoriesData[tab]?.find(c => c.name === a);
+          const catB = globalCategoriesData[tab]?.find(c => c.name === b);
+          return (catA ? catA.sortOrder : 999) - (catB ? catB.sortOrder : 999);
+        });
+
+        if (menuType === 'desserts') {
+          const order = ['Gelateria / Ice cream', 'Homemade desserts', 'Pasticceria / Pastries'];
+          categories.sort((a, b) => {
+            const valA = order.includes(a) ? order.indexOf(a) : 99;
+            const valB = order.includes(b) ? order.indexOf(b) : 99;
+            return valA - valB;
+          });
+        }
+
+        categories.forEach(cat => {
+          const catItems = tabItems
+            .filter(i => i.effectiveCategory === cat)
+            .sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999));
+
+          const blockId = `cat-${tab}-${slugify(cat)}`;
+          const shortLabel = cat.split('/')[0].split(' - ')[0].trim();
+          const itemsHtml = catItems.map(item => buildItemCardHtml(item, currentLang, false)).join('');
+
+          html += `
+            <div class="category-block" id="${blockId}" data-pill-label="${escapeHtml(shortLabel)}">
+              <button type="button" class="category-title" onclick="toggleCategoryCollapse(this)">
+                <span>${escapeHtml(cat)}</span>
+                <span class="cat-title-meta"><span>${catItems.length}</span><span class="cat-chevron">▾</span></span>
+              </button>
+              <div class="category-items">${itemsHtml}</div>
+            </div>
+          `;
+        });
+      }
+
+      html += `
+        <div class="empty-state">
+          <div class="empty-icon">✦</div>
+          <p>${escapeHtml(t.empty)}</p>
+        </div>
+      `;
+
+      section.innerHTML = html;
+      container.appendChild(section);
+    });
+  }
+
+  // --- 7. QUICK-JUMP SUB-CATEGORY BAR, ACCORDION & SCROLL-SPY ---
+  function renderSubcatBar() {
+    const bar = document.getElementById('subcat-bar');
+    const activeSection = document.getElementById(`section-${activeTabKey}`);
+    if (!bar || !activeSection) return;
+
+    bar.classList.toggle('no-main-tabs', !hasMainNavTabs);
+    const visibleBlocks = [...activeSection.querySelectorAll('.category-block')].filter(b => b.style.display !== 'none');
+
+    if (visibleBlocks.length <= 1) {
+      bar.classList.remove('visible');
+      bar.innerHTML = '';
+      return;
+    }
+
+    bar.innerHTML = '';
+    visibleBlocks.forEach((block, idx) => {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = `subcat-pill ${idx === 0 ? 'active' : ''}`;
+      pill.dataset.targetId = block.id;
+      pill.textContent = block.dataset.pillLabel || 'Section';
+      pill.addEventListener('click', () => jumpToCategory(block.id, pill));
+      bar.appendChild(pill);
+    });
+
+    bar.classList.add('visible');
+    updateScrollSpy();
+  }
+
+  function jumpToCategory(blockId, pillEl) {
+    const block = document.getElementById(blockId);
+    if (!block) return;
+
+    block.classList.remove('collapsed');
+
+    const sessionH = document.getElementById('session-bar')?.offsetHeight || 58;
+    const navH = hasMainNavTabs ? (document.getElementById('nav-container')?.offsetHeight || 54) : 0;
+    const subH = document.getElementById('subcat-bar')?.offsetHeight || 44;
+    const offset = sessionH + navH + subH + 12;
+
+    const top = block.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+
+    document.querySelectorAll('.subcat-pill').forEach(p => p.classList.remove('active'));
+    if (pillEl) {
+      pillEl.classList.add('active');
+      pillEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }
+
+  function toggleCategoryCollapse(headerBtn) {
+    const block = headerBtn.closest('.category-block');
+    if (block) block.classList.toggle('collapsed');
+  }
+
+  function scrollToMenuTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateScrollSpy() {
+    const topBtn = document.getElementById('floating-top-btn');
+    if (topBtn) {
+      topBtn.classList.toggle('visible', window.scrollY > 280);
+    }
+
+    const bar = document.getElementById('subcat-bar');
+    if (!bar || !bar.classList.contains('visible')) return;
+
+    const activeSection = document.getElementById(`section-${activeTabKey}`);
+    if (!activeSection) return;
+
+    const blocks = [...activeSection.querySelectorAll('.category-block')].filter(b => b.style.display !== 'none');
+    if (blocks.length === 0) return;
+
+    const threshold = 190;
+    let currentId = blocks[0].id;
+    for (const b of blocks) {
+      if (b.getBoundingClientRect().top <= threshold) {
+        currentId = b.id;
+      }
+    }
+
+    bar.querySelectorAll('.subcat-pill').forEach(p => {
+      const isMatch = p.dataset.targetId === currentId;
+      if (isMatch && !p.classList.contains('active')) {
+        p.classList.add('active');
+        p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      } else if (!isMatch) {
+        p.classList.remove('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateScrollSpy, { passive: true });
+
+  // --- 8. SEARCH & DIETARY FILTERS ---
+  function setDietaryFilter(diet, btn) {
+    activeDietFilter = diet;
+    document.querySelectorAll('.diet-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    filterMenu();
+  }
+
+  function clearSearch() {
+    document.getElementById('menu-search').value = '';
+    filterMenu();
+  }
+
+  function filterMenu() {
+    const searchInput = document.getElementById('menu-search');
+    const clearBtn = document.getElementById('search-clear');
+    const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+    if (clearBtn) clearBtn.classList.toggle('visible', query.length > 0);
+
+    document.querySelectorAll('.menu-section').forEach(section => {
+      let visibleInSection = 0;
+
+      section.querySelectorAll('.category-block').forEach(block => {
+        let visibleInBlock = 0;
+        const subBlocks = block.querySelectorAll('.wine-sub-block');
+
+        if (subBlocks.length > 0) {
+          subBlocks.forEach(sub => {
+            let visibleInSub = 0;
+            sub.querySelectorAll('.menu-item').forEach(item => {
+              const matches = itemMatchesFilters(item, query);
+              item.style.display = matches ? '' : 'none';
+              if (matches) {
+                visibleInSub++;
+                visibleInBlock++;
+                visibleInSection++;
+              }
+            });
+            sub.style.display = visibleInSub > 0 ? '' : 'none';
+          });
+        } else {
+          block.querySelectorAll('.menu-item').forEach(item => {
+            const matches = itemMatchesFilters(item, query);
+            item.style.display = matches ? '' : 'none';
+            if (matches) {
+              visibleInBlock++;
+              visibleInSection++;
+            }
+          });
+        }
+
+        block.style.display = visibleInBlock > 0 ? '' : 'none';
+        if (visibleInBlock > 0 && (query.length > 0 || activeDietFilter !== 'all')) {
+          block.classList.remove('collapsed');
+        }
+      });
+
+      const emptyEl = section.querySelector('.empty-state');
+      if (emptyEl) emptyEl.classList.toggle('visible', visibleInSection === 0);
+    });
+
+    renderSubcatBar();
+  }
+
+  function itemMatchesFilters(itemEl, query) {
+    if (activeDietFilter === 'veg' && itemEl.dataset.veg !== '1') return false;
+    if (activeDietFilter === 'vegan' && itemEl.dataset.vegan !== '1') return false;
+    if (activeDietFilter === 'gf' && itemEl.dataset.gf !== '1') return false;
+
+    if (query.length > 0) {
+      const text = itemEl.innerText.toLowerCase();
+      return text.includes(query);
+    }
+    return true;
+  }
+
+  function showTab(key, btn) {
+    activeTabKey = key;
+    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+    const section = document.getElementById('section-' + key);
+    if (section) section.classList.add('active');
+    if (btn) {
+      btn.classList.add('active');
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    filterMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // --- 9. ITEM DETAIL MODAL & ANALYTICS ---
+  function handleItemTap(id) {
+    trackClick(id);
+    const item = globalMenuData.find(i => i.id === id);
+    if (!item) return;
+
+    const currentLang = document.getElementById('lang-switcher')?.value || 'en';
+    const isWineView = getMenuType() === 'wine';
+    const rawDesc = getItemDescription(item, currentLang);
+    const cleanDesc = isWineView && rawDesc ? rawDesc.replace(/\bBIO\b/g, '').trim() : rawDesc;
+
+    if (!item.image && !cleanDesc) return;
+
+    const cleanName = item.name ? item.name.replace(/\bBIO\b/g, '').trim() : '';
+    const isBio =
+      (item.name && item.name.includes('BIO')) ||
+      (isWineView && (
+        (item.desc && item.desc.includes('BIO')) ||
+        (item.desc_it && item.desc_it.includes('BIO')) ||
+        (item.desc_en && item.desc_en.includes('BIO'))
+      ));
+
+    let displayCat = item.category || '';
+    if (getMenuType() === 'desserts' && displayCat === 'Colazione / Breakfast') {
+      displayCat = 'Pasticceria / Pastries';
+    }
+
+    const modalImg = document.getElementById('modal-img');
+    if (item.image) {
+      modalImg.src = item.image;
+      modalImg.alt = cleanName;
+      modalImg.style.display = 'block';
+    } else {
+      modalImg.style.display = 'none';
+    }
+
+    document.getElementById('modal-cat').innerText = displayCat;
+    document.getElementById('modal-title').innerText = cleanName;
+    document.getElementById('modal-price').innerText = item.price || '';
+
+    const modalDesc = document.getElementById('modal-desc');
+    if (cleanDesc) {
+      modalDesc.innerText = cleanDesc;
+      modalDesc.style.display = 'block';
+    } else {
+      modalDesc.style.display = 'none';
+    }
+
+    const badgesEl = document.getElementById('modal-badges');
+    const badgeParts = [];
+    if (!isBasicDrinkCategory(item)) {
+      if (item.isVegetarian) badgeParts.push('<span class="modal-badge-pill">🥕 Vegetarian</span>');
+      if (item.isVegan) badgeParts.push('<span class="modal-badge-pill">🌱 Vegan</span>');
+      if (item.isGlutenFree) badgeParts.push('<span class="modal-badge-pill">🌾 Gluten-Free</span>');
+    }
+    if (isBio) badgeParts.push('<span class="modal-badge-pill">🍃 BIO Organic</span>');
+    badgesEl.innerHTML = badgeParts.join('');
+
+    document.getElementById('item-modal').classList.add('open');
+  }
+
+  function closeItemModal() {
+    document.getElementById('item-modal').classList.remove('open');
+  }
+
+  function closeModalBackdrop(e) {
+    if (e.target === document.getElementById('item-modal')) closeItemModal();
+  }
 
   function trackClick(id) {
     fetch('/api/menu/track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id })
-    }).catch(err => console.log('Tracking ignored'));
+    }).catch(() => {});
+  }
+
+  // --- 10. 30-MINUTE SESSION TIMER ---
+  function startTimer() {
+    const updateClock = () => {
+      const remaining = sessionExpiry - Date.now();
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        closeItemModal();
+        document.getElementById('app-shell').style.display = 'none';
+        document.getElementById('gate-expired').classList.add('active');
+        return;
+      }
+      const mins = Math.floor(remaining / 60000);
+      const secs = Math.floor((remaining % 60000) / 1000);
+      document.getElementById('timer-text').textContent = `${mins}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('timer-fill').style.width = Math.max(0, (remaining / (30 * 60 * 1000)) * 100) + '%';
+    };
+    updateClock();
+    timerInterval = setInterval(updateClock, 1000);
   }
 
   initSession();

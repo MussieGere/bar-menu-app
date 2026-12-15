@@ -2,49 +2,296 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Login — Ai Paladini</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff Portal — Ai Paladini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@400;500;600&display=swap');
-  body { background: #F4F1EA; color: #1A1714; font-family: 'Montserrat', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-  .login-box { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; width: 100%; max-width: 350px; }
-  h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #8B5A2B; margin-bottom: 20px; }
-  input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit; }
-  button { width: 100%; padding: 12px; background: #8B5A2B; color: white; border: none; font-weight: 600; cursor: pointer; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px; }
-  .error { color: #d32f2f; font-size: 12px; margin-bottom: 15px; display: none; font-weight: 600; }
+  :root {
+    --gold: #8B5A2B;
+    --gold-light: #B88A4D;
+    --cream: #F5F1E8;
+    --card: #FCF9F3;
+    --espresso: #1A1714;
+    --text-dim: #4A443E;
+    --muted: #766E66;
+    --border: rgba(139, 90, 43, 0.2);
+    --danger: #C62828;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(184, 138, 77, 0.14), transparent 50%),
+      radial-gradient(circle at 80% 85%, rgba(139, 90, 43, 0.10), transparent 55%);
+    color: var(--espresso);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px;
+  }
+
+  .portal-wrap {
+    width: 100%;
+    max-width: 410px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .brand-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .brand-logo {
+    height: 130px;
+    max-width: 82vw;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    margin-bottom: 6px;
+  }
+
+  .brand-loc {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .login-card {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 28px 32px;
+    box-shadow: 0 18px 45px rgba(26, 23, 20, 0.08);
+  }
+
+  .card-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--espresso);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 26px;
+    line-height: 1.5;
+  }
+
+  .error-banner {
+    display: none;
+    background: rgba(198, 40, 40, 0.08);
+    border: 1px solid rgba(198, 40, 40, 0.25);
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .error-banner.visible {
+    display: block;
+    animation: shake 0.3s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .field-group {
+    margin-bottom: 20px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  input[type="password"],
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 46px 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: var(--espresso);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.12);
+  }
+
+  .toggle-vis {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 8px 20px rgba(139, 90, 43, 0.22);
+  }
+
+  .btn-submit:hover {
+    background: #734820;
+  }
+
+  .btn-submit:active {
+    transform: scale(0.99);
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .footer-note {
+    margin-top: 22px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
 </style>
 </head>
 <body>
 
-  <img src="/images/logo-text.png" alt="Ai Paladini" style="height: 60px; mix-blend-mode: multiply; margin-bottom: 30px;">
-  
-  <div class="login-box">
-    <h2>Staff Portal</h2>
-    <div id="error-msg" class="error">Invalid password. Please try again.</div>
+<div class="portal-wrap">
+  <div class="brand-header">
+    <img src="/ai_paladini_logo_horizontal.png" alt="Ai Paladini" class="brand-logo" onerror="this.style.display='none'">
+    <div class="brand-loc">Taormina, Sicily</div>
+  </div>
+
+  <div class="login-card">
+    <div class="card-eyebrow">Hospitality Control</div>
+    <h1>Staff Portal</h1>
+    <p class="card-sub">Sign in to manage menus, QR codes, pricing, and table flyers.</p>
+
+    <div id="error-msg" class="error-banner">Invalid master password. Please try again.</div>
+
     <form id="loginForm">
-      <input type="password" id="password" placeholder="Enter Master Password" required>
-      <button type="submit">Authenticate</button>
+      <div class="field-group">
+        <label class="field-label" for="password">Master Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" placeholder="Enter staff password" autocomplete="current-password" required autofocus>
+          <button type="button" class="toggle-vis" id="toggle-vis" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submit-btn">Sign In</button>
     </form>
   </div>
 
-  <script>
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const password = document.getElementById('password').value;
-      
+  <div class="footer-note">Ai Paladini Lounge Bar &amp; Restaurant</div>
+</div>
+
+<script>
+  const pwInput = document.getElementById('password');
+  const toggleBtn = document.getElementById('toggle-vis');
+  const errorEl = document.getElementById('error-msg');
+  const submitBtn = document.getElementById('submit-btn');
+
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = pwInput.type === 'password';
+    pwInput.type = isHidden ? 'text' : 'password';
+    toggleBtn.textContent = isHidden ? 'Hide' : 'Show';
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.classList.remove('visible');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Authenticating...';
+
+    try {
       const res = await fetch('/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ password: pwInput.value })
       });
-      
+
       if (res.ok) {
         window.location.href = '/admin.html';
-      } else {
-        document.getElementById('error-msg').style.display = 'block';
-        document.getElementById('password').value = '';
+        return;
       }
-    });
-  </script>
+
+      errorEl.classList.add('visible');
+      pwInput.value = '';
+      pwInput.focus();
+    } catch (err) {
+      errorEl.textContent = 'Connection error. Please try again.';
+      errorEl.classList.add('visible');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Sign In';
+    }
+  });
+</script>
 </body>
 </html>
